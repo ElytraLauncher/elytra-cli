@@ -121,7 +121,8 @@ Config lives in `~/.config/elytra-cli/config.toml` (Linux),
 and software GL:
 
 ```sh
-xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 elytra-cli launch --follow
+xvfb-run -a -s "-screen 0 1280x800x24" \
+  env LIBGL_ALWAYS_SOFTWARE=1 elytra-cli launch --follow
 ```
 
 Ctrl-C (or SIGTERM) is forwarded to elytra-core's cancel path, which terminates

@@ -40,6 +40,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb libgl1 libglu1-mesa libopenal1 libxrandr2 libxcursor1 libxinerama1 libxi6
+      - name: Expose JAVA_HOME to core JDK scan (macOS)
+        if: runner.os == 'macOS'
+        # elytra-core v0.2.4 的 macOS 扫描不读 JAVA_HOME（见 core issue/PR）；
+        # 把 CI 的 JDK 链接进标准 JVM 目录，core 修复发版后可移除本步骤。
+        run: |
+          mkdir -p "$HOME/Library/Java/JavaVirtualMachines"
+          ln -sfn "$JAVA_HOME" "$HOME/Library/Java/JavaVirtualMachines/temurin-ci"
       - name: Unit tests
         run: cargo test --bins
       - name: E2E (core features + real game launch on Linux)
@@ -47,7 +54,7 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             export ELYTRA_E2E=1 ELYTRA_E2E_LAUNCH=1 LIBGL_ALWAYS_SOFTWARE=1
-            xvfb-run -a cargo test --test e2e -- --nocapture --test-threads=1
+            xvfb-run -a -s "-screen 0 1280x800x24" cargo test --test e2e -- --nocapture --test-threads=1
           else
             export ELYTRA_E2E=1
             cargo test --test e2e -- --nocapture --test-threads=1

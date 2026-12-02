@@ -116,7 +116,8 @@ elytra-cli account remove Steve
 `--follow` 可用于 SSH 与 CI。无头 Linux 上提供 X 服务与软件渲染即可：
 
 ```sh
-xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 elytra-cli launch --follow
+xvfb-run -a -s "-screen 0 1280x800x24" \
+  env LIBGL_ALWAYS_SOFTWARE=1 elytra-cli launch --follow
 ```
 
 Ctrl-C（或 SIGTERM）会转发到 elytra-core 的取消路径，游戏被干净终止，不会留下
