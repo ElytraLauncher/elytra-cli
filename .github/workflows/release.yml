@@ -51,10 +51,10 @@ jobs:
           name: ${{ matrix.artifact }}
           path: dist/*
 
-  # 两个 macOS 目标合并到单个 macos-14 job：只占用一个 runner，避免 macos-latest
-  # 池容量紧张时第二个 job 长时间排队后被取消。aarch64 原生、x86_64 交叉编译。
+  # 两个 macOS 目标合并到单个 macos-latest job：只占用一个 runner，避免双 job
+  # 竞争池容量。aarch64 原生、x86_64 交叉编译。
   build-macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
