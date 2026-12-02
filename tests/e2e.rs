@@ -113,6 +113,13 @@ fn full_flow() {
     assert!(doctor.contains("Network OK"), "{doctor}");
     let java = sb.ok(&["java", "list"]);
     assert!(java.contains("runtime(s) detected"), "{java}");
+    if let Ok(home) = std::env::var("JAVA_HOME") {
+        let exe = std::path::Path::new(&home)
+            .join("bin")
+            .join(if cfg!(windows) { "java.exe" } else { "java" });
+        let pinned = sb.ok(&["java", "use", &exe.to_string_lossy()]);
+        assert!(pinned.contains("Java pinned to"), "{pinned}");
+    }
 
     sb.ok(&["account", "add-offline", ACCOUNT]);
     let accounts = sb.ok(&["account", "list"]);

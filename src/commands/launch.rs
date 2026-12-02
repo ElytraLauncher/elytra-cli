@@ -39,12 +39,7 @@ pub fn run(
     }
     core::persist::save_launch_options(&options).map_err(|e| anyhow::anyhow!("{e}"))?;
     if let Some(java) = &java {
-        core::jdk::config::save(&core::jdk::model::JdkOptions {
-            selection: core::jdk::model::JdkSelection::Manual {
-                path: java.to_string_lossy().into_owned(),
-            },
-        })
-        .map_err(corex::core_err)?;
+        super::java::pin_java(java)?;
     }
 
     ui::step(format!(
