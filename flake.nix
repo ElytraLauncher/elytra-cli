@@ -45,7 +45,11 @@
                 "elytra-domain-0.2.4" = "sha256-3SZCsjcPttVkVzLZrayatbDc9pOHsnlc4uniYs1Sqn8=";
               };
             };
-            # aws-lc-sys 需要 cmake 与 libclang（bindgen）
+            # nixpkgs 的 cargoSetupHook 默认强制 aws-lc 等链接系统库；这里 opting out，
+            # 让 aws-lc-sys/ring/bzip2 像 cargo CI 一样用 vendored 源码构建（仅需 cmake + cc）。
+            dontCargoUseSystemLibs = true;
+            # libsqlite3-sys（sqlx）未启用 bundled，经 pkg-config 链接系统 sqlite。
+            buildInputs = with pkgs; [ sqlite ];
             nativeBuildInputs = with pkgs; [
               cmake
               pkg-config
@@ -86,6 +90,7 @@
             clippy
             cmake
             pkg-config
+            sqlite
             jdk25
           ];
           LIBCLANG_PATH = "${pkgs.libclang.lib}/lib";
