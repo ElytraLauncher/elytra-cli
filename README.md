@@ -91,7 +91,7 @@ elytra-cli java use /path/to/java     # pin a runtime
 
 ```sh
 elytra-cli account add-offline Steve                     # offline / cracked
-elytra-cli account add-external https://littleskin.cn/api/yggdrasil you@mail.com
+elytra-cli account add-external --server https://littleskin.cn/api/yggdrasil --user you@mail.com
 elytra-cli account login-microsoft                       # opens your browser
 elytra-cli account list                                  # ★ marks the default
 elytra-cli account use Steve

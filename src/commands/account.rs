@@ -1,3 +1,4 @@
+use std::io::{BufRead, IsTerminal};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -21,8 +22,14 @@ pub fn run(action: &AccountAction, config: &mut Config) -> Result<()> {
             ui::ok(format!("Offline account `{name}` saved and set as default"));
         }
         AccountAction::AddExternal { server, user } => {
-            eprint!("{} ", "Password:".bright_cyan());
-            let password = rpassword::read_password()?;
+            let password = if std::io::stdin().is_terminal() {
+                eprint!("{} ", "Password:".bright_cyan());
+                rpassword::read_password()?
+            } else {
+                let mut line = String::new();
+                std::io::stdin().lock().read_line(&mut line)?;
+                line.trim_end().to_string()
+            };
             let account =
                 core::util::block_on(core::auth::external::login(server, user, &password))
                     .map_err(corex::core_err)?;

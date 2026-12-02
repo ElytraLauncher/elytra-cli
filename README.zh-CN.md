@@ -88,7 +88,7 @@ elytra-cli java use /path/to/java     # 固定 Java 运行时
 
 ```sh
 elytra-cli account add-offline Steve                     # 离线账户
-elytra-cli account add-external https://littleskin.cn/api/yggdrasil you@mail.com
+elytra-cli account add-external --server https://littleskin.cn/api/yggdrasil --user you@mail.com
 elytra-cli account login-microsoft                       # 打开浏览器登录
 elytra-cli account list                                  # ★ 标记默认账户
 elytra-cli account use Steve
