@@ -116,8 +116,10 @@ pub fn run(
         },
     )
     .map_err(corex::core_err)?;
-    if !core::launcher::process::note_launched(generation, pid) {
+    // note_launched 返回 true 表示代际过期/已取消、进程已被 core 终止
+    if core::launcher::process::note_launched(generation, pid) {
         ui::warn("launch was cancelled while starting");
+        return Ok(());
     }
     config.last_instance = Some(instance.clone());
     config.save()?;

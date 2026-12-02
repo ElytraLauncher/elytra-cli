@@ -287,6 +287,10 @@ fn real_launch(sb: &Sandbox, instance: &str) {
     );
     assert!(all.contains(READY_MARKER), "{all}");
     assert!(
+        !all.contains("launch was cancelled while starting"),
+        "healthy launch must not report cancellation\n{all}"
+    );
+    assert!(
         all.contains("terminated by signal") || all.contains("exited cleanly"),
         "{all}"
     );
