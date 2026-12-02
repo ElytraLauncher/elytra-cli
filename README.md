@@ -62,6 +62,20 @@ cargo install --git https://github.com/ElytraLauncher/elytra-cli.git
 A Java runtime is required to play (JDK 8/17/21/25 depending on the Minecraft
 version). `elytra-cli doctor` tells you what is missing.
 
+### Nix / NixOS
+
+With flakes enabled:
+
+```sh
+nix run github:ElytraLauncher/elytra-cli               # run directly
+nix profile install github:ElytraLauncher/elytra-cli   # install
+```
+
+The package wraps the binary with the OpenGL/Vulkan/OpenAL/X11 libraries the
+game dlopens on NixOS and ships a default JDK 25 (`java use` still overrides
+it). `nix develop` provides the Rust toolchain, `libclang` and the same
+runtime libraries for building from source.
+
 ## Quick start
 
 ```sh

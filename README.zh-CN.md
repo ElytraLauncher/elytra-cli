@@ -60,6 +60,19 @@ cargo install --git https://github.com/ElytraLauncher/elytra-cli.git
 玩游戏需要 Java 运行时（视 Minecraft 版本而定：JDK 8/17/21/25）。
 `elytra-cli doctor` 会告诉你缺什么。
 
+### Nix / NixOS
+
+启用 flakes 后：
+
+```sh
+nix run github:ElytraLauncher/elytra-cli               # 直接运行
+nix profile install github:ElytraLauncher/elytra-cli   # 安装
+```
+
+包内已为 NixOS 打包游戏所需的 OpenGL/Vulkan/OpenAL/X11 动态库（wrapper 注入
+`LD_LIBRARY_PATH`），并附带默认 JDK 25（仍可用 `java use` 覆盖）。`nix develop`
+提供 Rust 工具链、`libclang` 与同样的运行时库，便于从源码构建。
+
 ## 快速上手
 
 ```sh
