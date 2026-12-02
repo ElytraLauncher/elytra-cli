@@ -39,7 +39,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1 libglu1-mesa libopenal1 libxrandr2 libxcursor1 libxinerama1 libxi6
+          sudo apt-get install -y xvfb libgl1 libgl1-mesa-dri libglu1-mesa libopenal1 libxrandr2 libxcursor1 libxinerama1 libxi6
       - name: Expose JAVA_HOME to core JDK scan (macOS)
         if: runner.os == 'macOS'
         # elytra-core v0.2.4 的 macOS 扫描不读 JAVA_HOME（见 core issue/PR）；

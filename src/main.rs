@@ -58,7 +58,7 @@ fn main() {
     if std::io::stdout().is_terminal() {
         ui::banner();
     }
-    let _runtime = match corex::init(&game_dir) {
+    let runtime = match corex::init(&game_dir) {
         Ok(runtime) => runtime,
         Err(error) => {
             ui::err(format!("{error:#}"));
@@ -69,4 +69,7 @@ fn main() {
         ui::err(format!("{error:#}"));
         std::process::exit(1);
     }
+    // core 后台任务仍持有 runtime handle；drop 触发 shutdown 会让残留 timer panic，
+    // 进程随即退出，直接交给 OS 回收。
+    std::mem::forget(runtime);
 }
