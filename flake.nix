@@ -42,7 +42,7 @@
             cargoLock = {
               lockFile = ./Cargo.lock;
               outputHashes = {
-                "elytra-domain-0.2.4" = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+                "elytra-domain-0.2.4" = "sha256-3SZCsjcPttVkVzLZrayatbDc9pOHsnlc4uniYs1Sqn8=";
               };
             };
             # aws-lc-sys 需要 cmake 与 libclang（bindgen）
