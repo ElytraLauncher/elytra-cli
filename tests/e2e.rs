@@ -206,6 +206,8 @@ fn real_launch(sb: &Sandbox, instance: &str) {
     let mut child = sb
         .cmd(&["launch", instance, "--follow", "--memory", "2048"])
         .env("LIBGL_ALWAYS_SOFTWARE", "1")
+        // 无声卡时 OpenAL 打开设备失败会关闭声音引擎，就绪标记不可达；强制 null 驱动
+        .env("ALSOFT_DRIVERS", "null")
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .process_group(0)
