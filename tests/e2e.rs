@@ -201,6 +201,8 @@ fn real_launch(sb: &Sandbox, instance: &str) {
         eprintln!("skipping real launch: DISPLAY not set");
         return;
     }
+    // 种子带入的旧 latest.log 会被 --follow 优先读到，清掉以免 READY_MARKER 命中历史内容
+    let _ = std::fs::remove_dir_all(sb.game.join("versions").join(instance).join("logs"));
     let mut child = sb
         .cmd(&["launch", instance, "--follow", "--memory", "2048"])
         .env("LIBGL_ALWAYS_SOFTWARE", "1")
