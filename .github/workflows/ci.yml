@@ -55,15 +55,12 @@ jobs:
           if [ "$RUNNER_OS" = "Linux" ]; then
             export ELYTRA_E2E=1 ELYTRA_E2E_LAUNCH=1 LIBGL_ALWAYS_SOFTWARE=1
             # MC 26.x 的 SDL3/RenderPearl 需要 EGL 或 GLX；lavapipe 兜底 Vulkan 软件渲染
-            export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
-            # CI 的 Xvfb GLX 视觉匹配失败，强制 SDL3 走 EGL（本地验证可用）
+            # ICD 文件名随发行版变化（resolute 为 lvp_icd.json），用通配定位 lavapipe
+            export VK_ICD_FILENAMES="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json 2>/dev/null | head -1)"
+            # CI 的 Xvfb GLX 视觉匹配失败，强制 SDL3 走 EGL（已验证可创建 OpenGL 上下文）
             export SDL_VIDEO_FORCE_EGL=1
             xvfb-run -a -s "-screen 0 1280x800x24" bash -c '
-              echo "== EGL =="; eglinfo -B 2>&1 | head -15 || true
-              echo "== Vulkan =="; vulkaninfo --summary 2>&1 | head -35 || true
-              echo "== libs/ICDs =="; ls /usr/share/vulkan/icd.d/ 2>&1 || true
-              ls /usr/lib/x86_64-linux-gnu/libvulkan* /usr/lib/x86_64-linux-gnu/libEGL* 2>&1 || true
-              echo "== GLX visuals =="; glxinfo 2>/dev/null | grep -E "^0x" | head -20 || true
+              echo "== Vulkan =="; vulkaninfo --summary 2>&1 | head -30 || true
               cargo test --test e2e -- --nocapture --test-threads=1'
           else
             export ELYTRA_E2E=1
