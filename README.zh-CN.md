@@ -7,20 +7,18 @@
 [English](README.md) | **简体中文**
 
 基于 [elytra-core](https://github.com/ElytraLauncher/elytra-core)（Elytra
-Launcher GUI 的同款引擎）打造的**彩色跨平台命令行 Minecraft 启动器**。单个可执行
+Launcher GUI 的同款引擎）打造的**跨平台命令行 Minecraft 启动器**。单个可执行
 文件、无 GUI 依赖，在 **Windows / Linux / macOS** 的终端里完成安装、启动、修复
 与备份。
 
 ```
 elytra-cli install            # 下载最新正式版（镜像加速）
 elytra-cli account add-offline Steve
-elytra-cli launch --follow    # 开玩，实时彩色游戏日志
+elytra-cli launch --follow    # 开玩，实时游戏日志
 ```
 
 ## 特性
 
-- 🎨 **丰富的终端色彩** —— 渐变横幅、彩色游戏日志（错误红、警告黄）、实时进度
-  条；支持 `--no-color` / `NO_COLOR`，重定向输出时自动降级。
 - 🌍 **跨平台** —— 提供 Linux (x86_64)、Windows (x86_64)、macOS（Apple Silicon
   与 Intel）预编译二进制，三平台命令完全一致。
 - ⚡ **高速下载** —— elytra-core 多线程下载器，官方 / 镜像 / 自动源切换
@@ -117,7 +115,8 @@ elytra-cli account remove Steve
 
 ```sh
 xvfb-run -a -s "-screen 0 1280x800x24" \
-  env LIBGL_ALWAYS_SOFTWARE=1 elytra-cli launch --follow
+  env LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 ALSOFT_DRIVERS=null \
+  elytra-cli launch --follow
 ```
 
 Ctrl-C（或 SIGTERM）会转发到 elytra-core 的取消路径，游戏被干净终止，不会留下

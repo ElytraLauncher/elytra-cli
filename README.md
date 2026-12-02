@@ -6,7 +6,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A colorful, cross-platform command-line Minecraft launcher built on
+A cross-platform command-line Minecraft launcher built on
 [elytra-core](https://github.com/ElytraLauncher/elytra-core) — the same engine
 that powers the Elytra Launcher GUI. One binary, no GUI dependencies: install,
 launch, repair and back up Minecraft from your terminal on **Windows, Linux and
@@ -15,14 +15,11 @@ macOS**.
 ```
 elytra-cli install            # download the latest release (mirror-accelerated)
 elytra-cli account add-offline Steve
-elytra-cli launch --follow    # play, with live colorized game output
+elytra-cli launch --follow    # play, with live game output
 ```
 
 ## Features
 
-- 🎨 **Rich terminal colors** — gradient banner, colorized game log (errors red,
-  warnings yellow), live progress bars. Honors `--no-color` / `NO_COLOR` and
-  degrades gracefully when piped.
 - 🌍 **Cross-platform** — prebuilt binaries for Linux (x86_64), Windows (x86_64)
   and macOS (Apple Silicon + Intel); identical commands everywhere.
 - ⚡ **Fast downloads** — elytra-core's multi-threaded downloader with official /
@@ -122,7 +119,8 @@ and software GL:
 
 ```sh
 xvfb-run -a -s "-screen 0 1280x800x24" \
-  env LIBGL_ALWAYS_SOFTWARE=1 elytra-cli launch --follow
+  env LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 ALSOFT_DRIVERS=null \
+  elytra-cli launch --follow
 ```
 
 Ctrl-C (or SIGTERM) is forwarded to elytra-core's cancel path, which terminates
