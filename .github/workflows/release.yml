@@ -25,14 +25,6 @@ jobs:
             target: x86_64-pc-windows-msvc
             artifact: elytra-cli-windows-x86_64
             bin: elytra-cli.exe
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            artifact: elytra-cli-macos-aarch64
-            bin: elytra-cli
-          - os: macos-latest
-            target: x86_64-apple-darwin
-            artifact: elytra-cli-macos-x86_64
-            bin: elytra-cli
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -59,8 +51,37 @@ jobs:
           name: ${{ matrix.artifact }}
           path: dist/*
 
+  # 两个 macOS 目标合并到单个 macos-14 job：只占用一个 runner，避免 macos-latest
+  # 池容量紧张时第二个 job 长时间排队后被取消。aarch64 原生、x86_64 交叉编译。
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release (aarch64 + x86_64)
+        run: |
+          cargo build --release --target aarch64-apple-darwin
+          cargo build --release --target x86_64-apple-darwin
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/aarch64-apple-darwin/release/elytra-cli dist/elytra-cli
+          tar czf dist/elytra-cli-macos-aarch64.tar.gz -C dist elytra-cli
+          rm dist/elytra-cli
+          cp target/x86_64-apple-darwin/release/elytra-cli dist/elytra-cli
+          tar czf dist/elytra-cli-macos-x86_64.tar.gz -C dist elytra-cli
+          rm dist/elytra-cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elytra-cli-macos
+          path: dist/*.tar.gz
+
   release:
-    needs: build
+    needs: [build, build-macos]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
